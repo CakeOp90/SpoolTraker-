@@ -27,8 +27,5 @@ class PrintJob extends Model
     {
           return $this->filament->price / $this->filament->spool_weight * $this->grams_used;
     }
-
-
-
     use HasFactory;
 }

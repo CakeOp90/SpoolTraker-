@@ -1,14 +1,52 @@
 /* Task 1: my own styling, loaded after Bootstrap */
-body { background: #f4f7fb; }
+ 
+/* Whole page */
+body { background: linear-gradient(135deg, #f4f7fb, #e6f0fa); min-height: 100vh; color: #22303c; }
 .container { max-width: 100%; }
-
-/* Side menu */
-.sidebar { background: #d9ebfb; min-height: 100vh; padding-top: 24px; }
-.sidebar h4 { color: #1f5f99; }
-.sidebar .nav-link { color: #22303c; }
-.sidebar .nav-link:hover { color: #1f5f99; background: #ffffff; }
-
+h1 { font-size: 30px; font-weight: bold; margin-bottom: 20px; }
+h1::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 6px; background: linear-gradient(90deg, #1f5f99, #14866d); }
+ 
+/* Menu */
+.sidebar { background: linear-gradient(#cfe4fb, #d9f5ee); min-height: 100vh; padding-top: 28px; }
+.sidebar h4 { color: #1f5f99; font-weight: bold; margin-bottom: 24px; }
+.sidebar .nav-link { color: #22303c; border-radius: 8px; margin-bottom: 6px; transition: 0.2s; }
+.sidebar .nav-link:hover { color: #1f5f99; background: #ffffff; padding-left: 24px; }
+ 
 /* Page */
-.content { padding: 24px; }
-.card { margin-bottom: 24px; }
-.footer { color: #5b6b79; margin-top: 24px; }
+.content { padding: 28px 32px; }
+.footer { color: #5b6b79; font-size: 14px; margin-top: 40px; }
+ 
+/* Buttons */
+.btn-success, .btn-primary { background: #1f5f99; border-color: #1f5f99; border-radius: 8px; }
+.btn-success:hover, .btn-primary:hover { background: #174a78; border-color: #174a78; }
+ 
+/* Cards */
+.card { background: #ffffff; border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(31, 95, 153, 0.15); }
+.card h2 { font-size: 40px; font-weight: bold; color: #1f5f99; }
+.card h4 { font-size: 20px; font-weight: bold; }
+.card p { margin-bottom: 6px; }
+.spool { margin-top: 24px; }
+ 
+/* Cards in a row lift up when you point at them */
+.row .card { border-top: 5px solid #1f5f99; transition: 0.2s; }
+.row .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(31, 95, 153, 0.25); }
+ 
+/* Dashboard totals: a different colour for each one */
+.col-md-4:nth-child(2) .card { border-top-color: #14866d; }
+.col-md-4:nth-child(2) .card h2 { color: #14866d; }
+.col-md-4:nth-child(3) .card { border-top-color: #b5540c; }
+.col-md-4:nth-child(3) .card h2 { color: #b5540c; }
+ 
+/* Tables */
+.table thead th { background: #e6f0fa; color: #1f5f99; border: 0; }
+ 
+/* Stock label, and a green or red line on the spool card */
+.in-stock, .low { display: inline-block; padding: 2px 12px; border-radius: 12px; font-size: 14px; font-weight: bold; }
+.in-stock { color: #17622a; background: #dff3e4; }
+.low { color: #a71d2a; background: #fbe3e5; }
+.card:has(.in-stock) { border-top-color: #2f9e4f; }
+.card:has(.low) { border-top-color: #d0323f; }
+ 
+/* Low filament warning */
+.alert-danger { border: 0; border-left: 6px solid #d0323f; border-radius: 8px; font-weight: bold; }
+ 

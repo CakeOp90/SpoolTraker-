@@ -7,5 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Design extends Model
 {
+    //task2:fields the form can save
+    protected $fillable = ['name','description'];
+
+    //task2: realtiships
+    public function printJobs()
+    {
+        return $this->hasMany(PrintJob::class);
+    }
+
+
     use HasFactory;
 }

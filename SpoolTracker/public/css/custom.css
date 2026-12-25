@@ -1,0 +1,14 @@
+/* Task 1: my own styling, loaded after Bootstrap */
+body { background: #f4f7fb; }
+.container { max-width: 100%; }
+
+/* Side menu */
+.sidebar { background: #d9ebfb; min-height: 100vh; padding-top: 24px; }
+.sidebar h4 { color: #1f5f99; }
+.sidebar .nav-link { color: #22303c; }
+.sidebar .nav-link:hover { color: #1f5f99; background: #ffffff; }
+
+/* Page */
+.content { padding: 24px; }
+.card { margin-bottom: 24px; }
+.footer { color: #5b6b79; margin-top: 24px; }

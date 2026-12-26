@@ -1,52 +1,52 @@
 /* Task 1: my own styling, loaded after Bootstrap */
- 
+
 /* Whole page */
-body { background: linear-gradient(135deg, #f4f7fb, #e6f0fa); min-height: 100vh; color: #22303c; }
+body { background: #eef4f9; color: #1d2b38; }
 .container { max-width: 100%; }
-h1 { font-size: 30px; font-weight: bold; margin-bottom: 20px; }
-h1::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 6px; background: linear-gradient(90deg, #1f5f99, #14866d); }
- 
-/* Menu */
-.sidebar { background: linear-gradient(#cfe4fb, #d9f5ee); min-height: 100vh; padding-top: 28px; }
-.sidebar h4 { color: #1f5f99; font-weight: bold; margin-bottom: 24px; }
-.sidebar .nav-link { color: #22303c; border-radius: 8px; margin-bottom: 6px; transition: 0.2s; }
-.sidebar .nav-link:hover { color: #1f5f99; background: #ffffff; padding-left: 24px; }
- 
-/* Page */
-.content { padding: 28px 32px; }
-.footer { color: #5b6b79; font-size: 14px; margin-top: 40px; }
- 
+.content { padding: 32px 40px; }
+h1 { font-size: 34px; font-weight: 800; }
+
+/* Side menu */
+.sidebar { background: linear-gradient(#14507f, #12806f); min-height: 100vh; padding-top: 28px; }
+.sidebar h4 { color: #ffffff; font-weight: 800; margin-bottom: 28px; }
+.sidebar .nav-link { color: #e3f1f7; border-radius: 10px; margin-bottom: 6px; transition: 0.2s; }
+.sidebar .nav-link:hover { color: #14507f; background: #ffffff; padding-left: 24px; }
+
 /* Buttons */
-.btn-success, .btn-primary { background: #1f5f99; border-color: #1f5f99; border-radius: 8px; }
-.btn-success:hover, .btn-primary:hover { background: #174a78; border-color: #174a78; }
- 
+.btn { border-radius: 10px; }
+.btn-success, .btn-primary { background: #14507f; border-color: #14507f; }
+.btn-success:hover, .btn-primary:hover { background: #12806f; border-color: #12806f; }
+
 /* Cards */
-.card { background: #ffffff; border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(31, 95, 153, 0.15); }
-.card h2 { font-size: 40px; font-weight: bold; color: #1f5f99; }
-.card h4 { font-size: 20px; font-weight: bold; }
+.card { border: 0; border-radius: 16px; box-shadow: 0 4px 16px rgba(20, 80, 127, 0.12); overflow: hidden; }
+.card h4 { font-weight: 800; }
 .card p { margin-bottom: 6px; }
+.form-control { border-radius: 10px; }
+
+/* Dashboard totals: a full colour for each one */
+.col-md-4 .card { background: linear-gradient(135deg, #14507f, #2b83c4); color: #ffffff; }
+.col-md-4:nth-child(2) .card { background: linear-gradient(135deg, #0f6b5c, #1f9e87); }
+.col-md-4:nth-child(3) .card { background: linear-gradient(135deg, #a34408, #d9731f); }
+.col-md-4 .card h2 { font-size: 48px; font-weight: 800; margin-bottom: 0; }
+
+/* Spool cards: a filament spool drawn in the corner */
 .spool { margin-top: 24px; }
- 
-/* Cards in a row lift up when you point at them */
-.row .card { border-top: 5px solid #1f5f99; transition: 0.2s; }
-.row .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(31, 95, 153, 0.25); }
- 
-/* Dashboard totals: a different colour for each one */
-.col-md-4:nth-child(2) .card { border-top-color: #14866d; }
-.col-md-4:nth-child(2) .card h2 { color: #14866d; }
-.col-md-4:nth-child(3) .card { border-top-color: #b5540c; }
-.col-md-4:nth-child(3) .card h2 { color: #b5540c; }
- 
+.spool .card { transition: 0.2s; }
+.spool .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(20, 80, 127, 0.22); }
+.spool .card::after { content: ""; position: absolute; right: -50px; top: 50%; width: 190px; height: 190px; margin-top: -95px; border-radius: 50%; opacity: 0.35; background: repeating-radial-gradient(circle, transparent 0 9px, #12806f 10px 13px, transparent 14px); }
+.spool .card:has(.low)::after { background: repeating-radial-gradient(circle, transparent 0 9px, #c62f3d 10px 13px, transparent 14px); }
+
+/* Stock label */
+.in-stock, .low { display: inline-block; padding: 3px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; color: #ffffff; }
+.in-stock { background: #12806f; }
+.low { background: #c62f3d; }
+
 /* Tables */
-.table thead th { background: #e6f0fa; color: #1f5f99; border: 0; }
- 
-/* Stock label, and a green or red line on the spool card */
-.in-stock, .low { display: inline-block; padding: 2px 12px; border-radius: 12px; font-size: 14px; font-weight: bold; }
-.in-stock { color: #17622a; background: #dff3e4; }
-.low { color: #a71d2a; background: #fbe3e5; }
-.card:has(.in-stock) { border-top-color: #2f9e4f; }
-.card:has(.low) { border-top-color: #d0323f; }
- 
-/* Low filament warning */
-.alert-danger { border: 0; border-left: 6px solid #d0323f; border-radius: 8px; font-weight: bold; }
- 
+.table thead th { border: 0; color: #14507f; background: #e2eef7; }
+.table tbody tr:hover { background: #d5e8f5; }
+.table td { vertical-align: middle; }
+
+/* Messages */
+.alert { border: 0; border-radius: 12px; font-weight: bold; }
+.alert-danger { color: #ffffff; background: #c62f3d; }
+.sidebar .nav-link { color: #e3f1f7; font-weight: 600; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; margin-bottom: 10px; transition: 0.2s; }

@@ -13,12 +13,12 @@
 
     <div class="container">
         <div class="row">
-            <nav class="col-md-2 sidebar">
-                <h4>Spool Tracker</h4>
-                <a href = "/" class="nav-link">Dashboard</a>
-                <a href = "/filaments" class="nav-link">Spools</a>
-                <a href= "/designs" class="nav-link">Designs</a>
-                <a href= "/print-jobs" class="nav-link">Prints Jobs</a>
+             <nav class="col-md-2 sidebar">
+                <h4>🧵 Spool Tracker</h4>
+                <a href="/" class="nav-link">📊 Dashboard</a>
+                <a href="/filaments" class="nav-link">🎨 Spools</a>
+                <a href="/designs" class="nav-link">📐 Designs</a>
+                <a href="/print-jobs" class="nav-link">🖨️ Print Jobs</a>
             </nav>
             <main class="col-md-10 content">
                 @yield('content')

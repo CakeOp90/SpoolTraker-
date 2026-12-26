@@ -39,3 +39,8 @@ Route::post('/designs', [DesignController::class, 'store'])->name('designs.store
 //dele
 Route::delete('/designs/{id}', [DesignController::class, 'destroy'])->name('designs.destroy');
 
+//printjobs
+Route::post('/print-jobs', [PrintJobController::class, 'store'])->name('print_jobs.store');
+Route::get('/print-jobs/{id}/edit', [PrintJobController::class, 'edit'])->name('print_jobs.edit');
+Route::put('/print-jobs/{id}', [PrintJobController::class, 'update'])->name('print_jobs.update');
+Route::delete('/print-jobs/{id}', [PrintJobController::class, 'destroy'])->name('print_jobs.destroy');

@@ -34,6 +34,8 @@ Route::put('/filaments/{id}', [FilamentController::class, 'update'])->name('fila
 Route::delete('/filaments/{id}', [FilamentController::class, 'destroy'])->name('filaments.destroy');
 
 //designs
-Route::post('/designs', [FilamentController::class, 'store'])->name('designs.store');
-Route::delete('/designs/{id}', [FilamentController::class, 'destroy'])->name('designs.destroy');
+//store
+Route::post('/designs', [DesignController::class, 'store'])->name('designs.store');
+//dele
+Route::delete('/designs/{id}', [DesignController::class, 'destroy'])->name('designs.destroy');
 

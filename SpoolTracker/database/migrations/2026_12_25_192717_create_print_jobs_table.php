@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('filament_id')->constrained('filaments')->onDelete('cascade');
             $table->foreignId('design_id')->constrained('designs')->onDelete('cascade');
             $table->integer('grams_used');
-            $table->datetime('print_date');
+            $table->date('print_date');
         });
     }
 

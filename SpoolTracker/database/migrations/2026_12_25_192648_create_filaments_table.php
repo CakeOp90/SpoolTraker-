@@ -15,7 +15,7 @@ return new class extends Migration
             //Task 2:Create the filaments table 
             $table->id();
             $table->string('material', 255);
-            $table->string('color', 255);
+            $table->string('colour', 255);
             $table->decimal('price', 5, 2);
             $table->integer('spool_weight');
             $table->integer('low_threshold');

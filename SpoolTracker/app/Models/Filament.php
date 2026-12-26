@@ -10,7 +10,7 @@ class Filament extends Model
 
   //task2:fields the form can save
 
-  protected $fillable = ['material','color','price','spool_weight','low_threshold'];
+  protected $fillable = ['material','colour','price','spool_weight','low_threshold'];
 
   public function printJobs()
   {

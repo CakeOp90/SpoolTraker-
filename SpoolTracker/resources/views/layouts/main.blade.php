@@ -22,7 +22,7 @@
             </nav>
             <main class="col-md-10 content">
                 @yield('content')
-                <p class="text-center text-muted">© 2026 Spool Tracker. All rights reserved.</p>
+                <p class="text-center text-muted mt-4">© 2026 Spool Tracker. All rights reserved.</p>
             </main>
         </div>
     </div>

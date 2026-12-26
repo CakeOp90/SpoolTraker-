@@ -34,4 +34,37 @@
      @foreach ($filaments as $spool)
         @if ($spool->isLow())
             <div class="alert alert-danger mt-4">
-                {{ $spool->colour }} 
+                {{ $spool->colour }} {{ $spool->material }} is low: {{ $spool->remaining() }}g left
+            </div>
+        @endif
+    @endforeach
+
+    {{-- Task 1: the latest 5 prints --}}
+    <h4 class="mt-4">Latest prints</h4>
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Design</th>
+                        <th>Filament</th>
+                        <th>Used</th>
+                        <th>Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($printJobs as $printJob)
+                        <tr>
+                            <td>{{ $printJob->print_date }}</td>
+                            <td>{{ $printJob->design->name }}</td>
+                            <td>{{ $printJob->filament->colour }} {{ $printJob->filament->material }}</td>
+                            <td>{{ $printJob->grams_used }}g</td>
+                            <td>€{{ number_format($printJob->cost(), 2) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endsection

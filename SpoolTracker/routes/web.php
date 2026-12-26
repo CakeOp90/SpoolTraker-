@@ -16,10 +16,24 @@ use App\Http\Controllers\PrintJobController;
 |
 */
 
+//task 1 pages
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-
 Route::get('/filaments', [FilamentController::class, 'index'])->name('filaments.index');
 Route::get('/designs',[DesignController::class, 'index'])->name('designs.index');
 Route::get('/print-jobs',[PrintJobController::class, 'index'])->name('print_jobs.index');
 
+//Filament
+//create
+Route::post('/filaments', [FilamentController::class, 'store'])->name('filaments.store');
+Route::get('/filaments/create', [FilamentController::class, 'create'])->name('filaments.create');
+
+//edit
+Route::get('/filaments/{id}/edit', [FilamentController::class, 'edit'])->name('filaments.edit');
+Route::put('/filaments/{id}', [FilamentController::class, 'update'])->name('filaments.update');
+//delete
+Route::delete('/filaments/{id}', [FilamentController::class, 'destroy'])->name('filaments.destroy');
+
+//designs
+Route::post('/designs', [FilamentController::class, 'store'])->name('designs.store');
+Route::delete('/designs/{id}', [FilamentController::class, 'destroy'])->name('designs.destroy');
 

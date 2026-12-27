@@ -17,10 +17,10 @@
                         @method('PUT')
                     @endif
                     <div class="row">
-                        @foreach (['material' => 'Material', 'colour' => 'Colour', 'price' => 'Price (€)', 'spool_weight' => 'Spool weight (g)', 'low_threshold' => 'Low warning at (g)'] as $name => $label)
+                        @foreach (['material' => 'Material', 'colour' => 'Colour', 'price' => 'Price (€)', 'spool_weight' => 'Full Spool weight (g)', 'low_threshold' => 'Low warning at (g)'] as $name => $label)
                             <div class="form-group col-md-4">
                                 <label for="{{ $name }}">{{ $label }}</label>
-                                <input type="{{ $name == 'material' || $name == 'colour' ? 'text' : 'number' }}" step="0.01" name="{{ $name }}" id="{{ $name }}" value="{{ old($name, $filament->$name) }}" class="form-control @error($name) is-invalid @enderror">
+                                <input required min="0" type="{{ $name == 'material' || $name == 'colour' ? 'text' : 'number' }}" step="0.01" name="{{ $name }}" id="{{ $name }}" value="{{ old($name, $filament->$name) }}" class="form-control @error($name) is-invalid @enderror">
                                 @error($name)
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

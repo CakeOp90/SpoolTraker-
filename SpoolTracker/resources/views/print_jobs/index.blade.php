@@ -15,7 +15,7 @@
             @endif
             <div class="form-group">
                 <label for="design_id">Design</label>
-                <select name="design_id" id="design_id" class="form-control @error('design_id') is-invalid @enderror">
+                 <select name="design_id" id="design_id" required class="form-control @error('design_id') is-invalid @enderror">
                     <option value="">Select a design</option>
                     @foreach ($designs as $design)
                         <option value="{{ $design->id }}" {{ $design->id == old('design_id', $printJob->design_id) ? 'selected' : '' }}>{{ $design->name }}</option>
@@ -25,7 +25,7 @@
             </div>
             <div class="form-group">
                 <label for="filament_id">Filament</label>
-                <select name="filament_id" id="filament_id" class="form-control @error('filament_id') is-invalid @enderror">
+                 <select name="filament_id" id="filament_id" required class="form-control @error('filament_id') is-invalid @enderror">
                     <option value="">Select a filament</option>
                     @foreach ($filaments as $spool)
                         <option value="{{ $spool->id }}" {{ $spool->id == old('filament_id', $printJob->filament_id) ? 'selected' : '' }}>{{ $spool->colour }} {{ $spool->material }} ({{ $spool->remaining() }}g left)</option>
@@ -35,12 +35,12 @@
             </div>
             <div class="form-group">
                 <label for="grams_used">Filament used (g)</label>
-                <input type="number" name="grams_used" id="grams_used" value="{{ old('grams_used', $printJob->grams_used) }}" class="form-control @error('grams_used') is-invalid @enderror">
+                <input type="number" name="grams_used" id="grams_used" required min="1" value="{{ old('grams_used', $printJob->grams_used) }}" class="form-control @error('grams_used') is-invalid @enderror">
                 @error('grams_used') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="form-group">
                 <label for="print_date">Print date</label>
-                <input type="date" name="print_date" id="print_date" value="{{ old('print_date', $printJob->print_date) }}" class="form-control @error('print_date') is-invalid @enderror">
+                                <input type="date" name="print_date" id="print_date" required max="{{ date('Y-m-d') }}" value="{{ old('print_date', $printJob->print_date) }}" class="form-control @error('print_date') is-invalid @enderror">
                 @error('print_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div>

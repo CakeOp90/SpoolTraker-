@@ -49,6 +49,20 @@
             </div>
         </form>
     </details>
+    {{-- Task 3: filter and sort --}}
+    <form action="{{ route('print_jobs.index') }}" method="GET" class="form-inline mb-3">
+        <select name="filament" class="form-control mr-2">
+            <option value="">All spools</option>
+            @foreach ($filaments as $spool)
+                <option value="{{ $spool->id }}" {{ $spool->id == request('filament') ? 'selected' : '' }}>{{ $spool->colour }} {{ $spool->material }}</option>
+            @endforeach
+        </select>
+        <select name="sort" class="form-control mr-2">
+            <option value="print_date">Newest first</option>
+            <option value="grams_used" {{ request('sort') == 'grams_used' ? 'selected' : '' }}>Most filament used</option>
+        </select>
+        <button class="btn btn-outline-secondary">Apply</button>
+    </form>
 
     @include('print_jobs._table')
 @endsection

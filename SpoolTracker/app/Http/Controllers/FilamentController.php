@@ -22,11 +22,12 @@ class FilamentController extends Controller
     {
         $request->validate
         ([
-         'material' => 'required',
-            'colour' => 'required',
-            'price' => 'required',
-            'spool_weight' => 'required',
-            'low_threshold' => 'required',
+            //task4 check forms 
+         'material' => 'required|max:255',
+            'colour' => 'required|max:255',
+            'price' => 'required|numeric|min:0.01|max:999.99',
+            'spool_weight' => 'required|integer|min:1|max:99999',
+            'low_threshold' => 'required|integer|min:0|max:99999',
         ]);
 
        Filament::create($request->all());
@@ -43,13 +44,14 @@ class FilamentController extends Controller
     }
     public function update(Request $request,$id)
     {
+        //task4 check forms
         $request->validate
         ([
-         'material' => 'required',
-            'colour' => 'required',
-            'price' => 'required',
-            'spool_weight' => 'required',
-            'low_threshold' => 'required',
+         'material' => 'required|max:255',
+            'colour' => 'required|max:255',
+            'price' => 'required|numeric|min:0.01|max:999.99',
+            'spool_weight' => 'required|integer|min:1|max:99999',
+            'low_threshold' => 'required|integer|min:0|max:99999',
         ]);
 
         $filament = Filament::find($id);

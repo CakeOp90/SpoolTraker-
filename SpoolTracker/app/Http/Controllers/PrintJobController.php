@@ -11,6 +11,7 @@ class PrintJobController extends Controller
     //TASK 1 SHOW ALL THE PRINT JOBS
     public function index(Request $request)
     {
+        //task3 sort by grams used or by newest
         $sort = $request ->sort == 'grams_used' ? 'grams_used' : 'print_date';
         $printJobs = PrintJob::orderby($sort, 'desc')->get();
 
@@ -24,12 +25,11 @@ class PrintJobController extends Controller
         $designs = Design::all();
         $filaments = Filament::all();
         return view('print_jobs.index', compact('printJobs', 'printJob', 'designs', 'filaments'));
-
     }
     //3save new print
     public function store(Request $request)
     {
-        //task4 check form
+        //task4 validation from the server
         $request->validate([
             'design_id' => 'required|exists:designs,id',
             'filament_id' => 'required|exists:filaments,id',
@@ -37,6 +37,12 @@ class PrintJobController extends Controller
             'print_date' => 'required|date|before_or_equal:today',
         ]);
 
+        //task5 stop the print if the spool does not have enough
+        $left = Filament::find($request->filament_id)->remaining();
+        if ($request->grams_used > $left)
+        {
+         return back()->withInput()->withErrors(['grams_used' => 'Not enough filament, only ' . $left . 'g left on this spool.']);
+        };
         PrintJob::create($request->all());
         return redirect()->route('print_jobs.index')->with('message', 'Print job has been added');
     }
@@ -61,6 +67,15 @@ class PrintJobController extends Controller
 
         ]);
         $printJob = PrintJob::find($id);
+         // Task 5: same check, but first give back the grams of this print
+        $left = Filament::find($request->filament_id)->remaining();
+        if ($request->filament_id == $printJob->filament_id) {
+            $left = $left + $printJob->grams_used;
+        }
+        if ($request->grams_used > $left) {
+            return back()->withInput()->withErrors(['grams_used' => 'Not enough filament, only ' . $left . 'g left on this spool.']);
+        }
+
         $printJob->update($request->all());
         return redirect()->route('print_jobs.index')->with('message','Print Job has been updated');
     }
@@ -70,9 +85,4 @@ class PrintJobController extends Controller
         PrintJob::find($id)->delete();
         return redirect()->route('print_jobs.index')->with('message', 'Print job has been deleted');
     }
-
-    
-
-
-
 }

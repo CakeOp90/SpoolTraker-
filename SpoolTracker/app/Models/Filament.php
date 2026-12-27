@@ -17,7 +17,7 @@ class Filament extends Model
     return $this->hasMany(PrintJob::class);
   }
 
-  //caluation left (spool_weight - grams_used)
+  //task 5 caluation left (spool_weight - grams_used)
   public function remaining()
   {
     return $this->spool_weight - $this->printJobs()->sum('grams_used');

@@ -63,6 +63,5 @@
         </select>
         <button class="btn btn-outline-secondary">Apply</button>
     </form>
-
     @include('print_jobs._table')
 @endsection

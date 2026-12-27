@@ -22,7 +22,7 @@ class PrintJob extends Model
         return $this->belongsTo(Design::class);
     }   
 
-    //cost = price one gram of filament * grams used
+    //Task 5 cost = price one gram of filament * grams used
     public function cost()
     {
           return $this->filament->price / $this->filament->spool_weight * $this->grams_used;
